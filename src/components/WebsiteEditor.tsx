@@ -94,7 +94,7 @@ const WebsiteEditor = ({ component }: { component: React.ReactNode }) => {
     }, [selectedElementId]);
 
     return (
-        <div className="w-full h-full border border-gray-300 rounded-lg p-4" 
+        <div className="w-full h-full border border-gray-300 p-4" 
         onClick={() => setSelectedElementId(null)} // click outside the component to deselect
         >
             <div

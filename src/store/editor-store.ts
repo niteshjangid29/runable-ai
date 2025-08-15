@@ -9,20 +9,17 @@ interface EditorState {
     selectedElementId: string | null;
     styles: StyleMap;
     content: ContentMap;
-    isDirty: boolean; // Add isDirty state
     setSelectedElementId: (id: string | null) => void;
     setStyle: (id: string, style: CSSProperties) => void;
     getElementStyles: (id: string) => CSSProperties;
     setContent: (id: string, text: string) => void;
     getElementContent: (id: string) => string | undefined;
-    setDirty: (isDirty: boolean) => void; // Add action to control dirty state
 }
 
 export const useEditorStore = create<EditorState>((set, get) => ({
     selectedElementId: null,
     styles: {},
     content: {},
-    isDirty: false, // Initialize as not dirty
     setSelectedElementId: (id) => set({ selectedElementId: id }),
     setStyle: (id, newStyle) => {
         set((state) => ({
@@ -30,7 +27,6 @@ export const useEditorStore = create<EditorState>((set, get) => ({
                 ...state.styles,
                 [id]: { ...state.styles[id], ...newStyle },
             },
-            isDirty: true, // Set dirty on style change
         }));
     },
     getElementStyles: (id) => get().styles[id] || {},
@@ -44,5 +40,4 @@ export const useEditorStore = create<EditorState>((set, get) => ({
         }));
     },
     getElementContent: (id) => get().content[id],
-    setDirty: (isDirty) => set({ isDirty }), // Action to manually set dirty state
 }));

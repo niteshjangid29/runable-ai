@@ -4,9 +4,9 @@ import ExampleComponent from "@/components/Example";
 
 const EditorPage = () => {
   return (
-    <div className="flex h-screen bg-red-200">
+    <div className="flex h-screen bg-gray-50">
       <StylePanel />
-      <div className="p-4 w-full">
+      <div className="w-full">
         <WebsiteEditor component={<ExampleComponent/>} />
       </div>
     </div>
