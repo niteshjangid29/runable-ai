@@ -1,11 +1,11 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import EditorPage from "./pages/Editor"
+import EditorPage from "./pages/EditorPage"
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<EditorPage/>} />
+        <Route path="/" element={<EditorPage />} />
       </Routes>
     </BrowserRouter>
   )
